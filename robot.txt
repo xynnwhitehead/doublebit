@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doublebit.vercel.app/sitemap.xml
