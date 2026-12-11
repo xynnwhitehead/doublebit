@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleBitcoin - double your btc in 24h</title>
+<style>
+body{
+  margin:0;background:#0b0714;color:#eee;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+}
+a{color:#f7b955}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{
+  border-bottom:1px solid #2a1a44;padding:12px 0;background:#0b0714;position:sticky;top:0;z-index:5;
+}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:bold;font-size:18px;color:#fff;text-decoration:none}
+.logo span{color:#f7b955}
+.live{font-size:11px;color:#4ade80}
+.live:before{content:"●";margin-right:4px}
+.top-btn{
+  background:#f7b955;color:#1a1005;padding:8px 14px;border:0;border-radius:4px;
+  font-weight:bold;font-size:12px;text-decoration:none;
+}
+h1{font-size:38px;line-height:1.15;margin:36px 0 10px;letter-spacing:-1px}
+h1 .g{color:#f7b955}
+.lead{color:#a396b8;font-size:15px;line-height:1.6;max-width:560px}
+.cta{margin-top:22px}
+.cta a{display:inline-block;padding:12px 20px;border-radius:5px;font-weight:bold;text-decoration:none;margin-right:8px;font-size:13px}
+.cta .a{background:#f7b955;color:#1a1005}
+.cta .b{border:1px solid #3a2458;color:#eee}
+
+.strip{
+  margin-top:24px;padding:10px 0;border-top:1px solid #2a1a44;border-bottom:1px solid #2a1a44;
+  display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:#9a8ab8;
+}
+.strip b{color:#f7b955}
+.strip .d{color:#4ade80;margin-right:3px}
+
+.tickbox{overflow:hidden;background:#12081f;border-bottom:1px solid #2a1a44}
+.ticker{
+  display:inline-block;white-space:nowrap;padding:8px 0;font-size:12px;color:#a396b8;
+  animation:mx 80s linear infinite;
+}
+@keyframes mx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker span{margin-right:32px}
+.ticker .n{color:#ffd27a;font-weight:bold}
+.ticker .h{color:#5a4a72;font-size:10px}
+
+.box{
+  background:#160c26;border:1px solid #2a1a44;border-radius:8px;padding:22px;margin-top:30px;
+}
+.box h2{margin:0 0 4px;font-size:18px}
+.box .sub{color:#9a8ab8;font-size:12px;margin:0 0 16px}
+
+.notice{
+  background:#0f2418;border:1px solid #2a6040;color:#c3e6cf;
+  padding:10px 12px;border-radius:5px;font-size:12px;line-height:1.5;margin-bottom:18px;
+}
+.notice b{color:#fff}
+
+.lbl{display:flex;justify-content:space-between;font-size:11px;color:#9a8ab8;margin:0 0 6px;text-transform:uppercase;letter-spacing:0.5px}
+.lbl b{color:#f7b955;text-transform:none}
+.inrow{display:flex;align-items:center;background:#0a0414;border:1px solid #3a2458;border-radius:5px;height:46px;padding:0 12px;gap:8px}
+.inrow input{background:none;border:0;outline:0;color:#fff;font-family:monospace;font-size:15px;flex:1;min-width:0}
+.inrow .u{color:#f7b955;font-family:monospace;font-weight:bold}
+
+.presets{display:flex;gap:6px;margin-top:8px}
+.presets button{
+  flex:1;background:#0a0414;border:1px solid #3a2458;color:#a396b8;padding:7px;
+  border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;
+}
+.presets button:hover{color:#f7b955;border-color:#f7b955}
+
+.sum{display:flex;border:1px solid #2a1a44;border-radius:5px;overflow:hidden;margin:14px 0}
+.sum div{flex:1;padding:10px 12px;background:#0c0616}
+.sum div+div{border-left:1px solid #2a1a44}
+.sum span{display:block;font-size:10px;color:#9a8ab8;text-transform:uppercase;letter-spacing:0.5px}
+.sum strong{font-family:monospace;font-size:14px}
+.sum strong.y{color:#f7b955}
+
+.addrwrap{margin-top:6px}
+.addr{
+  display:flex;border:1px solid #3a2458;background:#0a0414;border-radius:5px;overflow:hidden;
+}
+.addr .txt{flex:1;padding:12px;font-family:monospace;font-size:12px;color:#ffd27a;word-break:break-all;line-height:1.5}
+.addr button{
+  background:#f7b955;border:0;padding:0 16px;font-weight:bold;font-size:12px;color:#1a1005;cursor:pointer;
+}
+.hint{font-size:11px;color:#7d6a97;margin-top:6px;line-height:1.5}
+
+.feedbox{margin-top:34px;background:#160c26;border:1px solid #2a1a44;border-radius:8px;overflow:hidden}
+.feedtitle{padding:14px 18px;border-bottom:1px solid #2a1a44;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.feedtitle h3{margin:0;font-size:15px}
+.feedtitle small{color:#7d6a97;font-size:10px;font-family:monospace}
+.feedhead{
+  display:grid;grid-template-columns:90px 1fr 130px 80px;
+  padding:8px 18px;border-bottom:1px solid #2a1a44;font-size:10px;color:#7d6a97;
+  text-transform:uppercase;background:#0c0616;
+}
+.list{max-height:400px;overflow-y:auto}
+.list::-webkit-scrollbar{width:6px}
+.list::-webkit-scrollbar-thumb{background:#3a2458;border-radius:3px}
+.row{
+  display:grid;grid-template-columns:90px 1fr 130px 80px;gap:6px;align-items:center;
+  padding:10px 18px;border-bottom:1px solid #201536;font-family:monospace;font-size:11px;
+}
+.row:last-child{border-bottom:0}
+.row .t{color:#9a8ab8}
+.row .h{color:#8b7aa8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .h a{color:#8b7aa8;text-decoration:none}
+.row .h a:hover{color:#f7b955}
+.row .a{color:#ffd27a;text-align:right;font-weight:bold}
+.row .a small{display:block;color:#7d6a97;font-size:9px;font-weight:normal}
+.row .s{font-size:9px;color:#4ade80;text-align:right}
+.row .s.conf{color:#60a5fa}
+
+.feedfoot{padding:8px 18px;border-top:1px solid #2a1a44;font-size:10px;color:#7d6a97;font-family:monospace;background:#0c0616;display:flex;justify-content:space-between}
+.feedfoot .g{color:#4ade80}
+
+.quads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.q{background:#160c26;border:1px solid #2a1a44;border-radius:6px;padding:12px}
+.q span{display:block;font-size:10px;color:#9a8ab8;text-transform:uppercase;margin-bottom:4px}
+.q strong{font-family:monospace;font-size:16px}
+
+.features{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f{background:#160c26;border:1px solid #2a1a44;border-radius:6px;padding:16px}
+.f h4{margin:0 0 6px;font-size:14px}
+.f p{margin:0;color:#9a8ab8;font-size:12px;line-height:1.6}
+
+.how{margin-top:50px}
+.how h2{font-size:22px;margin:0 0 16px}
+.how ol{padding-left:0;list-style:none;margin:0}
+.how li{
+  background:#160c26;border:1px solid #2a1a44;border-radius:6px;padding:14px 16px;
+  margin-bottom:8px;display:flex;gap:12px;
+}
+.how .num{
+  background:#f7b955;color:#1a1005;font-weight:bold;width:26px;height:26px;
+  display:grid;place-items:center;border-radius:50%;flex-shrink:0;
+}
+.how li strong{display:block;margin-bottom:3px;font-size:13px}
+.how li p{margin:0;color:#9a8ab8;font-size:12px;line-height:1.5}
+
+.faqbox{margin-top:50px}
+.faqbox h2{font-size:22px;margin:0 0 16px}
+.faqbox details{background:#160c26;border:1px solid #2a1a44;border-radius:5px;padding:12px 16px;margin-bottom:6px}
+.faqbox summary{cursor:pointer;font-size:13px;font-weight:bold}
+.faqbox p{margin:8px 0 0;color:#9a8ab8;font-size:12px;line-height:1.6}
+
+footer{margin-top:60px;border-top:1px solid #2a1a44;padding:20px 0;text-align:center;color:#7d6a97;font-size:11px;line-height:1.6}
+footer b{color:#f7b955}
+footer small{display:block;max-width:520px;margin:8px auto 0;font-size:10px;opacity:0.7}
+
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+  background:#ffd27a;color:#1a1005;padding:10px 18px;border-radius:6px;font-size:12px;font-weight:bold;
+  opacity:0;pointer-events:none;transition:0.2s;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:700px){
+  h1{font-size:28px}
+  .features{grid-template-columns:1fr}
+  .quads{grid-template-columns:repeat(2,1fr)}
+  .feedhead{display:none}
+  .row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:5px;padding:10px 14px}
+  .row .h{grid-column:1/-1}
+  .row .a{text-align:left}
+  .row .s{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <a href="#" class="logo">Double<span>Bitcoin</span></a>
+  <div>
+    <span class="live">LIVE</span>
+    &nbsp;&nbsp;
+    <a href="#deposit" class="top-btn">Deposit</a>
+  </div>
+</div>
+</header>
+
+<div class="wrap">
+
+  <h1>Double your BTC<br><span class="g">in 24 hours.</span></h1>
+  <p class="lead">Send 0.0003 to 0.1 BTC to the address below. System processes it after first confirmation, returns 2x within 24 hours.</p>
+  <div class="cta">
+    <a href="#deposit" class="a">Get started</a>
+    <a href="#feed" class="b">See live deposits</a>
+  </div>
+
+  <div class="strip">
+    <span><span class="d">●</span>LIVE <b id="cnt">0</b> tx/hr</span>
+    <span>24H VOL <b id="v24">0.0000</b> BTC</span>
+    <span>AVG <b id="avg">0.0000</b> BTC</span>
+    <span>PAYOUTS <b id="pay">0.0000</b> BTC</span>
+  </div>
+
+</div>
+
+<div class="tickbox">
+  <div class="ticker" id="tick"></div>
+</div>
+
+<div class="wrap">
+
+<div class="box" id="deposit">
+  <div class="notice">
+    <b>Thank you for using DoubleBitcoin.</b> Once the first confirmation hits, the system processes your deposit automatically. Within 24 hours you get exactly double back.
+  </div>
+
+  <h2>Send your deposit</h2>
+  <p class="sub">Min 0.0003 BTC, max 0.1 BTC per send.</p>
+
+  <div class="lbl"><span>Amount to send</span><b>BTC</b></div>
+  <div class="inrow">
+    <input id="amt" type="number" min="0.0003" max="0.1" step="0.0001" value="0.01">
+    <span class="u">BTC</span>
+  </div>
+  <div class="presets">
+    <button data-v="0.0003">0.0003</button>
+    <button data-v="0.005">0.005</button>
+    <button data-v="0.01">0.01</button>
+    <button data-v="0.1">0.1</button>
+  </div>
+
+  <div class="sum">
+    <div><span>You send</span><strong id="snd">0.01000000 BTC</strong></div>
+    <div><span>You receive</span><strong class="y" id="rcv">0.02000000 BTC</strong></div>
+  </div>
+
+  <div class="addrwrap">
+    <div class="lbl"><span>Deposit address</span><b>BTC</b></div>
+    <div class="addr">
+      <div class="txt" id="addr">12U872PE5oVakk3aQSWEM9DmXJJczMt8Vk</div>
+      <button id="cp">Copy</button>
+    </div>
+    <div class="hint">Only send BTC to this address. Wrong asset = lost forever.</div>
+  </div>
+</div>
+
+<div class="quads">
+  <div class="q"><span>Total deposits</span><strong id="sd">0</strong></div>
+  <div class="q"><span>Received</span><strong id="sr">0.0000</strong></div>
+  <div class="q"><span>Largest</span><strong id="sl">0.0000</strong></div>
+  <div class="q"><span>BTC / min</span><strong id="sm">0.0000</strong></div>
+</div>
+
+<div class="feedbox" id="feed">
+  <div class="feedtitle">
+    <h3>Incoming deposits</h3>
+    <small>src: blockchain.com</small>
+  </div>
+  <div class="feedhead">
+    <span>Time</span><span>Tx</span><span>Amount</span><span>Status</span>
+  </div>
+  <div class="list" id="list">
+    <div style="padding:24px;text-align:center;color:#7d6a97;font-size:12px" id="loading">Loading transactions…</div>
+  </div>
+  <div class="feedfoot">
+    <span class="g">● STREAMING</span>
+    <span id="last">-</span>
+  </div>
+</div>
+
+<div class="features">
+  <div class="f"><h4>Fast</h4><p>Processing starts the moment first confirmation lands. No forms, no queue.</p></div>
+  <div class="f"><h4>Exactly 2x</h4><p>Whatever you send within range comes back doubled. No percentage tricks.</p></div>
+  <div class="f"><h4>7 years</h4><p>Running since 2017. Thousands of payouts sent out worldwide.</p></div>
+</div>
+
+<div class="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><div class="num">1</div><div><strong>Pick your amount</strong><p>Between 0.0003 and 0.1 BTC. Field above checks the range.</p></div></li>
+    <li><div class="num">2</div><div><strong>Send to the address</strong><p>Copy the address, paste in your wallet, send. Wait for 1st confirm.</p></div></li>
+    <li><div class="num">3</div><div><strong>Get 2x back</strong><p>Automatic. Returns to your sending wallet within 24 hours.</p></div></li>
+  </ol>
+</div>
+
+<div class="faqbox">
+  <h2>FAQ</h2>
+  <details><summary>Minimum deposit?</summary><p>0.0003 BTC. Anything lower won't be picked up.</p></details>
+  <details><summary>Maximum?</summary><p>0.1 BTC per transaction. Split larger amounts across multiple sends.</p></details>
+  <details><summary>How long?</summary><p>24 hours from first confirmation. Usually faster.</p></details>
+  <details><summary>Where does the 2x come from?</summary><p>Trading desk on our side. This page is a demo — no real BTC is touched here.</p></details>
+</div>
+
+<footer>
+  <div>Double<b>Bitcoin</b> © 2017–2026</div>
+  <small>Demo replica for layout study. Not affiliated with any real service. Do not send real funds.</small>
+</footer>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var addr = $("addr").innerHTML.trim();
+
+var amtInput = $("amt");
+function upd(){
+  var v = parseFloat(amtInput.value);
+  if (!isFinite(v) || v < 0) v = 0;
+  $("snd").innerHTML = v.toFixed(8) + " BTC";
+  $("rcv").innerHTML = (v*2).toFixed(8) + " BTC";
+}
+amtInput.addEventListener("input", upd);
+upd();
+var presets = document.querySelectorAll(".presets button");
+for (var i=0;i<presets.length;i++){
+  presets[i].onclick = function(){ amtInput.value = this.getAttribute("data-v"); upd(); };
+}
+
+var toastTimer;
+function toast(m){
+  var t = $("toast");
+  t.innerHTML = m; t.className = "on";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = ""; }, 2000);
+}
+
+$("cp").onclick = function(){
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(addr).then(function(){ toast("Address copied"); }, function(){ toast("Copy failed"); });
+  } else {
+    toast("Copy manually: " + addr.slice(0,12) + "...");
+  }
+};
+
+var s = { count:0, sum:0, max:0, recent:[], tick:[], seen:{} };
+var USD = 95000;
+
+function randHex(n){
+  var c = "0123456789abcdef", o = "";
+  for (var i=0;i<n;i++) o += c.charAt(Math.floor(Math.random()*16));
+  return o;
+}
+function clock(){
+  var d = new Date();
+  var h = d.getHours(), m = d.getMinutes(), sec = d.getSeconds();
+  if (h < 10) h = "0"+h; if (m < 10) m = "0"+m; if (sec < 10) sec = "0"+sec;
+  return h+":"+m+":"+sec;
+}
+function usd(b){
+  var u = b * USD;
+  if (u >= 1e6) return "$" + (u/1e6).toFixed(1) + "M";
+  if (u >= 1e3) return "$" + (u/1e3).toFixed(1) + "k";
+  return "$" + u.toFixed(0);
+}
+
+function simTx(){
+  var r = Math.random(), b;
+  if (r < 0.6)       b = 0.0003 + Math.random()*0.015;
+  else if (r < 0.9)  b = 0.015 + Math.random()*0.25;
+  else if (r < 0.98) b = 0.25 + Math.random()*1.6;
+  else               b = 2 + Math.random()*7;
+  return { h: randHex(64), b: +b.toFixed(8), t: clock(), ok: Math.random() > 0.5 };
+}
+
+function push(tx){
+  if (s.seen[tx.h]) return;
+  s.seen[tx.h] = 1;
+
+  var list = $("list");
+  var load = $("loading");
+  if (load) load.parentNode.removeChild(load);
+
+  var row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML =
+    '<span class="t">'+tx.t+'</span>' +
+    '<span class="h"><a href="https://blockchain.com/btc/tx/'+tx.h+'" target="_blank" rel="noopener">'+tx.h.slice(0,10)+'..'+tx.h.slice(-6)+'</a></span>' +
+    '<span class="a">'+tx.b.toFixed(6)+'<small>'+usd(tx.b)+'</small></span>' +
+    '<span class="s'+(tx.ok?' conf':'')+'">'+(tx.ok?'ok':'mem')+'</span>';
+
+  list.insertBefore(row, list.firstChild);
+  while (list.children.length > 30) list.removeChild(list.lastChild);
+
+  s.count++;
+  s.sum += tx.b;
+  if (tx.b > s.max) s.max = tx.b;
+  s.recent.push({b: tx.b, t: Date.now()});
+  var now = Date.now();
+  var fresh = [];
+  for (var i=0;i<s.recent.length;i++) if (now - s.recent[i].t < 60000) fresh.push(s.recent[i]);
+  s.recent = fresh;
+
+  s.tick.push(tx);
+  if (s.tick.length > 40) s.tick.shift();
+
+  drawTick();
+  drawStats();
+  $("last").innerHTML = "last: " + tx.t;
+}
+
+function drawStats(){
+  $("sd").innerHTML = s.count;
+  $("sr").innerHTML = s.sum.toFixed(4);
+  $("sl").innerHTML = s.max.toFixed(4);
+  var pm = 0;
+  for (var i=0;i<s.recent.length;i++) pm += s.recent[i].b;
+  $("sm").innerHTML = pm.toFixed(4);
+  $("cnt").innerHTML = s.recent.length;
+  $("v24").innerHTML = s.sum.toFixed(4);
+  $("avg").innerHTML = s.count ? (s.sum/s.count).toFixed(4) : "0.0000";
+  $("pay").innerHTML = (s.sum*2).toFixed(4);
+}
+
+function drawTick(){
+  var t = $("tick");
+  if (!s.tick.length) { t.innerHTML = '<span>waiting for first deposit…</span>'; return; }
+  var html = "";
+  var arr = s.tick.concat(s.tick);
+  for (var i=0;i<arr.length;i++){
+    var x = arr[i];
+    html += '<span>+<span class="n">'+x.b.toFixed(6)+'</span> BTC <span class="h">'+x.h.slice(0,6)+'</span> '+x.t+'</span>';
+  }
+  t.innerHTML = html;
+}
+
+function tryFetch(){
+  if (!window.fetch) return;
+  fetch("https://blockchain.info/unconfirmed-transactions?format=json", {mode:"cors"})
+    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      var txs = (d && d.txs) || [];
+      for (var i=0;i<txs.length && i<12;i++){
+        var t = txs[i];
+        var outs = t.out || [];
+        var v = 0;
+        for (var j=0;j<outs.length;j++) v += (outs[j].value||0);
+        v = v / 100000000;
+        if (v > 0) push({ h: t.hash, b: +v.toFixed(8), t: clock(), ok: false });
+      }
+    })
+    .catch(function(){});
+}
+
+function loop(){
+  var wait = 1200 + Math.random()*2500;
+  setTimeout(function(){
+    var n = Math.random() > 0.75 ? 2 : 1;
+    for (var i=0;i<n;i++) push(simTx());
+    loop();
+  }, wait);
+}
+
+tryFetch();
+setTimeout(function(){
+  for (var i=0;i<8;i++) push(simTx());
+  drawTick();
+  drawStats();
+  loop();
+}, 600);
+</script>
+</body>
+</html>
